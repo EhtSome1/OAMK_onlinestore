@@ -2,6 +2,7 @@ const express=require('express');
 const app=express();
 const PORT =3000;
 const productRouter=require('./routes/product');
+const customersRouter=require('./routes/customers');
 
 app.use(express.json());
 
@@ -13,6 +14,7 @@ app.get('/scary',function(request, response){
 });
 
 app.use('/product',productRouter);
+app.use('/customers',customersRouter);
 
 app.listen(PORT,function(){
     console.log("Palvelin kuuntelee porttia: "+PORT);
