@@ -1,0 +1,14 @@
+CREATE DATABASE onlinestore;
+CREATE USER storeuser@'localhost' IDENTIFIED BY 'storepass';
+GRANT ALL ON onlinestore.* TO storeuser@'localhost';
+
+
+CREATE TABLE product(
+    id_product INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(20),
+    price DOUBLE,
+    amount INT
+);
+
+INSERT INTO product (name,price,amount) VALUES('TV 55',659.99, 120);
+INSERT INTO product (name,price,amount) VALUES('Vasara',59.99, 140);
