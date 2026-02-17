@@ -12,3 +12,10 @@ CREATE TABLE product(
 
 INSERT INTO product (name,price,amount) VALUES('TV 55',659.99, 120);
 INSERT INTO product (name,price,amount) VALUES('Vasara',59.99, 140);
+
+CREATE TABLE customers(
+    username VARCHAR(10) PRIMARY KEY,
+    fname VARCHAR(20),
+    lname VARCHAR(20),
+    password VARCHAR(100)
+);
