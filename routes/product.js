@@ -55,6 +55,6 @@ router.delete('/:id',function(request,response) {
         else {
             response.json(result);
         }
-    })
-})
+    });
+});
 module.exports=router;
