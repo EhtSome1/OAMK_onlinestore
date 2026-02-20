@@ -44,7 +44,7 @@ router.post('/',function(request,response) {
     }
 });
 function createToken(username) {
-    return jwt.sign({username},process.env.MY_TOKEN,{expiresI:'1200s'});
+    return jwt.sign({username},process.env.MY_TOKEN,{expiresIn:'1200s'});
 }
 
 module.exports=router;

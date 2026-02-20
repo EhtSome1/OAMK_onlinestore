@@ -5,8 +5,10 @@ const PORT=3000;
 const productRouter=require('./routes/product');
 const customersRouter=require('./routes/customers');
 const loginRouter=require('./routes/login');
+const ordersRouter=require('./routes/order_handler');
 
 const dotenv=require('dotenv');
+const jwt = require("jsonwebtoken");
 
 app.use(express.json());
 dotenv.config();
@@ -18,10 +20,12 @@ app.get('/scary',function(request, response){
     response.send("BOOO!!!");
 });
 
-app.use('/product',productRouter);
-app.use('/customers',customersRouter);
 app.use('/login',loginRouter);
 app.use(authenticateToken);
+
+app.use('/product',productRouter);
+app.use('/customers',customersRouter);
+app.use('/orders_handler',ordersRouter);
 
 app.listen(PORT,function(){
     console.log("Palvelin kuuntelee porttia: "+PORT);
